@@ -51,6 +51,11 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Fix Vite plugin compatibility
+        run: |
+          npm pkg delete 'dependencies.@vitejs/plugin-legacy' 'devDependencies.@vitejs/plugin-legacy'
+          npm pkg set 'devDependencies.@vitejs/plugin-legacy=^6.1.1'
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
